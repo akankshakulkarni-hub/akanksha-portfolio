@@ -1,26 +1,263 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Light Mode — Warm Editorial Paper
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4f2ea;
+  --surface: #ffffff;
+  --surface-alt: #e9e6dc;
+  --surface-hover: #e1ddd1;
+  --surface-elevated: #fbfaf5;
+
+  /* Contrasting band (dark ink strip inside light mode) */
+  --contrast-bg: #101522;
+  --contrast-fg: #f4f2ea;
+  --contrast-muted: #b6bfd1;
+  --contrast-border: rgba(244, 242, 234, 0.14);
+
+  /* Ink */
+  --fg: #101522;
+  --fg-muted: #465066;
+  --fg-subtle: #667085;
+
+  /* Lines */
+  --border: rgba(16, 21, 34, 0.12);
+  --border-strong: rgba(16, 21, 34, 0.24);
+
+  /* Brand Palette */
+  --cobalt: #4b5ce6;
+  --cobalt-bright: #6576f5;
+  --cobalt-soft: rgba(75, 92, 230, 0.1);
+  --citrus: #c5e655;
+  --citrus-ink: #101522;
+  --citrus-soft: rgba(213, 242, 120, 0.28);
+  --coral: #e5634e;
+  --coral-soft: rgba(255, 133, 111, 0.14);
+  --slate: #252e40;
+
+  /* Semantic aliases (keep inner routes seamlessly compatible) */
+  --accent: var(--cobalt);
+  --accent-bright: var(--cobalt-bright);
+  --accent-soft: var(--cobalt-soft);
+
+  --grain-opacity: 0.022;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Dark Mode (Default) — Midnight Studio
+   ========================================================================== */
+.dark {
+  --bg: #101522;
+  --surface: #171e2e;
+  --surface-alt: #1d2638;
+  --surface-hover: #252e40;
+  --surface-elevated: #20293c;
+
+  /* Contrasting band (warm paper strip inside dark mode) */
+  --contrast-bg: #f4f2ea;
+  --contrast-fg: #101522;
+  --contrast-muted: #444e63;
+  --contrast-border: rgba(16, 21, 34, 0.13);
+
+  /* Ink */
+  --fg: #f4f2ea;
+  --fg-muted: #b3bcd0;
+  --fg-subtle: #8390ab;
+
+  /* Lines */
+  --border: rgba(244, 242, 234, 0.11);
+  --border-strong: rgba(244, 242, 234, 0.24);
+
+  /* Brand Palette */
+  --cobalt: #6576f5;
+  --cobalt-bright: #7f8df8;
+  --cobalt-soft: rgba(101, 118, 245, 0.16);
+  --citrus: #d5f278;
+  --citrus-ink: #101522;
+  --citrus-soft: rgba(213, 242, 120, 0.14);
+  --coral: #ff856f;
+  --coral-soft: rgba(255, 133, 111, 0.15);
+  --slate: #252e40;
+
+  /* Semantic aliases */
+  --accent: var(--cobalt);
+  --accent-bright: var(--cobalt-bright);
+  --accent-soft: var(--cobalt-soft);
+
+  --grain-opacity: 0.026;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-contrast-bg: var(--contrast-bg);
+  --color-contrast-fg: var(--contrast-fg);
+  --color-contrast-muted: var(--contrast-muted);
+  --color-contrast-border: var(--contrast-border);
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-bright: var(--cobalt-bright);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-citrus: var(--citrus);
+  --color-citrus-ink: var(--citrus-ink);
+  --color-citrus-soft: var(--citrus-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-slate: var(--slate);
+
+  --color-midnight: #101522;
+  --color-paper: #f4f2ea;
+
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::selection {
+    background-color: var(--citrus);
+    color: #101522;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cobalt-bright);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Editorial typography utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.text-display-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.9rem, 5.9vw, 5.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.text-display-section {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.3vw, 3.85rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.text-display-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+.text-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Architectural dot grid background (subtle, non-distracting) */
+.dot-grid {
+  background-image: radial-gradient(
+    var(--border-strong) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+.dot-grid-light {
+  background-image: radial-gradient(
+    rgba(244, 242, 234, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Subtle non-blocking film grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--citrus);
+  color: #101522;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  transform: translateY(-220%);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
