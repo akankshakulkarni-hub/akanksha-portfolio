@@ -31,7 +31,7 @@ const ROW_BOTTOM: StreamChip[] = [
   { label: "Flask & scikit-learn", tag: "NLP", accent: "cobalt", glyph: "bars" },
   { label: "TF-IDF + LogReg", tag: "ML", accent: "lime", glyph: "bars" },
   { label: "Next.js & Tailwind", tag: "Web", accent: "teal", glyph: "grid" },
-  { label: "Web Speech API", tag: "6 Langs", accent: "coral", glyph: "wave" },
+  { label: "Web Speech API", tag: "11 Langs", accent: "coral", glyph: "wave" },
   { label: "NumericGuard", tag: "Verify", accent: "lime", glyph: "shield" },
   { label: "JWT · bcrypt", tag: "Auth", accent: "cobalt", glyph: "shield" },
   { label: "Supabase", tag: "Data", accent: "teal", glyph: "loop" },

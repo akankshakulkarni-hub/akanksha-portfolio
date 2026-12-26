@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, Mic, Music, Sparkles, Trophy } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { TextReveal } from "@/components/animations/text-reveal";
 import { Container } from "@/components/layout/container";
@@ -7,6 +9,34 @@ import { EditorialLink } from "@/components/ui/editorial-link";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/social-icons";
 import { TECHNICAL_INTERESTS } from "@/data/experience";
 import { SITE_META } from "@/data/site";
+
+const PERSONAL_ACTIVITIES = [
+  {
+    label: "Reading",
+    detail: "Stories that linger",
+    icon: "book",
+  },
+  {
+    label: "Music",
+    detail: "Always a playlist on",
+    icon: "music",
+  },
+  {
+    label: "Badminton",
+    detail: "Friendly competition",
+    icon: "badminton",
+  },
+  {
+    label: "Dhol & Performance",
+    detail: "2 years · BGM Pathak",
+    icon: "dhol",
+  },
+  {
+    label: "Public Speaking",
+    detail: "Energy of a live room",
+    icon: "mic",
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: "About",
@@ -142,6 +172,119 @@ export default function AboutPage() {
                 </figcaption>
               </figure>
             </ScrollReveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Personal interests & life outside code */}
+      <section
+        aria-labelledby="personal-interests-heading"
+        className="border-b border-border bg-obsidian py-14 sm:py-18"
+      >
+        <Container>
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="space-y-5 lg:col-span-7">
+              <ScrollReveal y={10} className="space-y-2.5">
+                <p className="font-mono text-xs font-medium text-coral-ink">
+                  Hobbies, interests &amp; everything in between.
+                </p>
+                <h2
+                  id="personal-interests-heading"
+                  className="text-display-section max-w-[20ch] text-fg"
+                >
+                  A few things that keep pulling me back.
+                </h2>
+              </ScrollReveal>
+
+              <ScrollReveal delay={0.08} className="space-y-3.5 text-[15px] leading-[1.78] text-fg-muted">
+                <p className="max-w-[60ch]">
+                  Outside the world of code and projects, I&apos;m someone who
+                  loves a good story, a great playlist and a little friendly
+                  competition. I enjoy reading, listening to music and playing
+                  badminton.
+                </p>
+                <p className="max-w-[60ch]">
+                  I also spent two years playing the dhol with VIT Chennai&apos;s
+                  BGM Pathak—an experience that gave me a whole new appreciation
+                  for rhythm, teamwork and performing together. Public speaking
+                  is another passion of mine; I love communicating ideas,
+                  engaging with people and the energy of being in front of an
+                  audience.
+                </p>
+                <p className="max-w-[60ch]">
+                  More than anything, I&apos;m always up for a new experience.
+                  Whether it&apos;s learning something unfamiliar, trying
+                  something completely outside my comfort zone or meeting people
+                  with interesting perspectives, I&apos;m usually game.
+                </p>
+                <p className="max-w-[60ch] text-fg/90">
+                  Have an idea, opportunity, collaboration or simply an
+                  interesting conversation in mind? I&apos;d love to hear from
+                  you.{" "}
+                  <Link
+                    href="/contact"
+                    className="group inline-flex items-center gap-1 font-medium text-coral-ink underline decoration-coral/40 underline-offset-4 transition-colors hover:text-teal hover:decoration-teal/60"
+                  >
+                    <span>Let&apos;s connect.</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </p>
+              </ScrollReveal>
+            </div>
+
+            {/* Compact editorial activity cards */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:pt-2">
+              {PERSONAL_ACTIVITIES.map((activity, idx) => {
+                const isDhol = activity.icon === "dhol";
+                return (
+                  <ScrollReveal
+                    key={activity.label}
+                    delay={idx * 0.05}
+                    className={isDhol ? "sm:col-span-2" : undefined}
+                  >
+                    <div className="group flex items-center justify-between gap-4 rounded-[var(--radius-card)] border border-border bg-surface/55 px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-coral/45 hover:bg-surface">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-border-strong bg-obsidian text-brass transition-colors group-hover:border-coral/40 group-hover:text-coral-ink"
+                        >
+                          {activity.icon === "book" && <BookOpen className="h-3.5 w-3.5" />}
+                          {activity.icon === "music" && <Music className="h-3.5 w-3.5" />}
+                          {activity.icon === "badminton" && <Trophy className="h-3.5 w-3.5" />}
+                          {activity.icon === "dhol" && <Sparkles className="h-3.5 w-3.5" />}
+                          {activity.icon === "mic" && <Mic className="h-3.5 w-3.5" />}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-display text-[14px] font-bold leading-snug text-fg">
+                            {activity.label}
+                          </p>
+                          <p className="truncate font-mono text-[11px] text-fg-subtle">
+                            {activity.detail}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Subtle rhythmic cadence accent inspired by the dhol */}
+                      {isDhol && (
+                        <div
+                          aria-hidden="true"
+                          className="flex shrink-0 items-end gap-[3px] pr-1"
+                        >
+                          <span className="h-2.5 w-[3px] rounded-full bg-brass/50 transition-all duration-200 group-hover:h-4 group-hover:bg-coral" />
+                          <span className="h-4 w-[3px] rounded-full bg-coral/70 transition-all duration-200 group-hover:h-5 group-hover:bg-coral" />
+                          <span className="h-2 w-[3px] rounded-full bg-brass/45 transition-all duration-200 group-hover:h-3.5 group-hover:bg-teal" />
+                          <span className="h-5 w-[3px] rounded-full bg-teal/65 transition-all duration-200 group-hover:h-6 group-hover:bg-teal" />
+                          <span className="h-3 w-[3px] rounded-full bg-brass/50 transition-all duration-200 group-hover:h-4 group-hover:bg-coral" />
+                        </div>
+                      )}
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
           </div>
         </Container>
       </section>

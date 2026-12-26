@@ -42,3 +42,5 @@ next-env.d.ts
 
 # local agent skills/tooling
 .agents/
+
+.vercel

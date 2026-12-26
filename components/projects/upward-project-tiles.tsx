@@ -65,7 +65,7 @@ const LANE_1: CompactTile[] = [
   },
   { id: "l1-3", kind: "text", title: "UniShare", meta: "Live App", surface: "coral" },
   { id: "l1-4", kind: "text", title: "InsightDesk", meta: "Flask NLP", surface: "ink" },
-  { id: "l1-5", kind: "text", title: "RuralSafe", meta: "6 langs", surface: "coral" },
+  { id: "l1-5", kind: "text", title: "RuralSafe", meta: "11 langs", surface: "coral" },
   { id: "l1-6", kind: "text", title: "Data Lab", meta: "Capstone", surface: "lime" },
 ];
 

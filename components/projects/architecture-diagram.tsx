@@ -89,12 +89,12 @@ const ARCH_DATA: Record<
   "ruralsafe-bhasha-bridge": {
     title: "RuralSafe Bhasha Bridge — Guarded Multilingual Flow",
     subtitle: "Modular JS + Supabase architecture",
-    flowNote: "6 Indian languages → NumericGuard → Audit Log",
+    flowNote: "11-language interface → NumericGuard → Audit Log",
     nodes: [
       {
         id: "lang",
         label: "Language & Speech",
-        sub: "ta · te · bn · hi · kn · ml",
+        sub: "en · ta · hi · te · bn · kn · ml · mr · gu · pa · or",
         io: "Voice + UI input",
         detail:
           "`config.js`, `language.js`, and `speech.js` manage regional language selection and browser Web Speech synthesis playback.",

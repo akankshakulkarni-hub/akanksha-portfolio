@@ -151,7 +151,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: "ibm-certification",
     issuer: "IBM",
-    title: "IBM Certification",
+    title: "Building Agents with Agentic AI",
     status: "verified",
     periodLabel: "",
     credentialUrl:

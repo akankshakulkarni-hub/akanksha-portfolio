@@ -87,7 +87,7 @@ const PANEL_SEEDS: SeedItem[] = [
     },
   },
   { id: "p22", label: "Applied AI", sub: "Tools", tone: "lime" },
-  { id: "p23", label: "RuralSafe", sub: "6 langs", href: "/work/ruralsafe-bhasha-bridge", tone: "ivory" },
+  { id: "p23", label: "RuralSafe", sub: "11 langs", href: "/work/ruralsafe-bhasha-bridge", tone: "ivory" },
   { id: "p24", label: "Socket.io", sub: "Sim.", tone: "ink" },
   { id: "p25", label: "Insight", sub: "NLP", href: "/work/insightdesk", tone: "cobalt" },
   { id: "p26", label: "Tailwind", sub: "CSS 4", tone: "slate" },
