@@ -1,10 +1,11 @@
 export type Discipline =
   | "AI & Agents"
   | "Full-Stack"
+  | "Frontend"
   | "Data Science & ML"
   | "Product & Community";
 
-export type AccentTone = "cobalt" | "citrus" | "coral";
+export type AccentTone = "vermilion" | "bottle" | "ink";
 
 export type ProjectStatus = "completed" | "ongoing" | "prototype" | "academic";
 
@@ -27,8 +28,6 @@ export interface SiteMeta {
   monogram: string;
   role: string;
   positioning: string;
-  heroSubheadline: string;
-  shortBio: string;
   email: string;
   githubUrl: string;
   linkedinUrl: string;
@@ -48,7 +47,6 @@ export interface ThesisPillar {
   description: string;
   linkedProjectSlug: string;
   linkedProjectLabel: string;
-  focusAreas: string[];
 }
 
 export interface WorkDomain {
@@ -130,8 +128,8 @@ export interface Project {
   /** Optional subtitle clarifying the underlying project */
   subtitle?: string;
   shortTitle: string;
+  /** Canonical one-sentence project description used on every surface. */
   tagline: string;
-  summary: string;
   disciplines: Discipline[];
   categoryLabel: string;
   status: ProjectStatus;
@@ -141,17 +139,20 @@ export interface Project {
   contextLabel: string;
   featured: boolean;
   repoUrl?: string;
+  repositoryPlaceholder?: string;
   liveUrl?: string;
   stack: string[];
   highlights: string[];
   plate: ProjectPlateMeta;
   outcomeNote?: string;
+  disclosureLabel?: string;
+  disclosureTone?: "verified" | "experimental" | "neutral" | "placeholder";
   media?: ProjectMediaAsset[];
   deepDives?: TechnicalDeepDive[];
   sections: CaseStudySection[];
 }
 
-export type ExperienceCategory = "Internship" | "Leadership" | "Training";
+export type ExperienceCategory = "Internship" | "Leadership";
 
 export interface CertificationItem {
   id: string;
@@ -181,13 +182,17 @@ export interface ExperienceItem {
   index: string;
   role: string;
   organization: string;
+  organizationNote?: {
+    before: string;
+    emphasis: string;
+    after: string;
+  };
   category: ExperienceCategory;
   periodLabel: string;
   status: "ongoing" | "completed";
   statusLabel: string;
   tone: AccentTone;
   summary: string;
-  focus: string[];
   metrics?: { label: string; value: string; note: string }[];
   detailsNote?: string;
   assignments?: ExpandableWorkItem[];
@@ -198,6 +203,8 @@ export interface EducationItem {
   institution: string;
   location: string;
   credential: string;
+  board?: string;
+  description?: string;
   period: string;
   scoreLabel?: string;
   note?: string;

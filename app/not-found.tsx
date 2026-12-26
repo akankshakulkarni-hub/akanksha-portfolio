@@ -5,13 +5,13 @@ export default function NotFound() {
   return (
     <section className="flex flex-1 items-center py-28">
       <Container className="space-y-6">
-        <p className="text-mono-label text-accent">404 / Index Missing</p>
+        <p className="text-mono-label text-coral">404 / Page not found</p>
         <h1 className="text-display-hero max-w-[14ch] text-fg">
-          This page isn&apos;t in the <em className="italic text-fg-muted">edition</em>.
+          This page isn&apos;t <span className="text-fg-muted">here</span>.
         </h1>
         <p className="max-w-[46ch] text-base leading-relaxed text-fg-muted">
-          The link you followed may have moved or is not documented yet. Return
-          to the homepage or browse the work index.
+          The link you followed may have moved or is not live yet. Head back to
+          the homepage or browse the work index.
         </p>
         <div className="flex flex-wrap gap-3 pt-4">
           <EditorialLink href="/" variant="button">

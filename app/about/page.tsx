@@ -1,83 +1,80 @@
 import type { Metadata } from "next";
-import { EducationTimeline } from "@/components/about/education-timeline";
+import Image from "next/image";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { TextReveal } from "@/components/animations/text-reveal";
 import { Container } from "@/components/layout/container";
 import { EditorialLink } from "@/components/ui/editorial-link";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/social-icons";
-import { OrbitTriadGlyph } from "@/components/visuals/brand-glyphs";
 import { TECHNICAL_INTERESTS } from "@/data/experience";
-import { PRINCIPLES, SITE_META } from "@/data/site";
+import { SITE_META } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Akanksha Kulkarni — VIT Chennai CSE student building at the intersection of AI, software, and business.",
+    "How Akanksha Kulkarni thinks about technology, product decisions, collaboration, and building useful software.",
 };
 
 export default function AboutPage() {
   return (
-    <div>
-      {/* Opening Hero + Replaceable Portrait Slot */}
-      <section className="relative overflow-x-clip bg-bg py-14 sm:py-20 lg:py-24">
-        <div
-          aria-hidden="true"
-          className="dot-grid pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_at_75%_30%,black_10%,transparent_70%)]"
-        />
-
-        <Container className="relative z-10">
+    <div className="bg-obsidian text-fg">
+      {/* Personal introduction + noticeably larger, balanced portrait frame */}
+      <section className="border-b border-border py-14 sm:py-20 lg:py-24">
+        <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-7 lg:col-span-7">
-              <ScrollReveal trigger="mount" delay={0.04} y={10}>
-                <p className="text-mono-label flex items-center gap-3 text-fg-subtle">
-                  <span className="h-2 w-2 rounded-full bg-citrus" aria-hidden="true" />
-                  <span>About · Akanksha Kulkarni</span>
+            <div className="space-y-6 lg:col-span-6 xl:col-span-7">
+              <ScrollReveal trigger="mount" delay={0.02} y={8}>
+                <p className="font-mono text-xs font-medium text-lime">
+                  About
                 </p>
               </ScrollReveal>
 
-              <h1 className="text-display-hero text-fg">
-                <TextReveal trigger="mount" delay={0.08}>
-                  Curious about systems,
-                </TextReveal>
-                <TextReveal trigger="mount" delay={0.16}>
-                  grounded in{" "}
-                  <em className="italic text-cobalt-bright">people</em> &amp;{" "}
-                  <em className="italic text-coral">product</em>.
+              <h1 className="text-display-hero max-w-[18ch] text-fg">
+                <TextReveal trigger="mount" delay={0.06}>
+                  Curious about how things work — and whether they{" "}
+                  <span className="text-coral-ink">actually help.</span>
                 </TextReveal>
               </h1>
 
-              <ScrollReveal trigger="mount" delay={0.26} className="space-y-4">
-                <p className="max-w-[58ch] text-base leading-[1.8] text-fg-muted sm:text-lg">
-                  I am a product-minded technologist studying Computer Science
-                  and Engineering at Vellore Institute of Technology, Chennai
-                  (2024–2028) — building at the intersection of AI, software,
-                  and business.
+              <ScrollReveal trigger="mount" delay={0.18} className="space-y-4">
+                <p className="max-w-[58ch] text-[16px] leading-[1.78] text-fg">
+                  I&apos;m drawn to the space where engineering meets real use:
+                  figuring out how a system behaves under the hood, then asking
+                  if someone else can understand it, trust it, and rely on it
+                  without fighting the interface.
                 </p>
-                <p className="max-w-[58ch] text-base leading-[1.8] text-fg-muted">
-                  My interests extend beyond writing code. I enjoy understanding
-                  how technology solves practical problems, how products earn
-                  user trust, and how technical decisions connect to broader
-                  business and team outcomes.
+                <p className="max-w-[58ch] text-[15.5px] leading-[1.8] text-fg-muted">
+                  Over time that pull has taken me across applied AI,
+                  full-stack software, data analysis, and product thinking. I
+                  prefer building something concrete over theorising for too
+                  long — testing assumptions early, writing down what actually
+                  worked, and staying honest about what still needs fixing.
+                </p>
+                <p className="max-w-[58ch] text-[15.5px] leading-[1.8] text-fg-muted">
+                  When working with a team, I value clear communication,
+                  thoughtful trade-offs, and people who take ideas seriously
+                  without taking themselves too seriously. I like learning fast,
+                  asking direct questions, and leaving codebases and decisions
+                  easier to pick up than I found them.
                 </p>
               </ScrollReveal>
 
               <ScrollReveal
                 trigger="mount"
-                delay={0.34}
+                delay={0.26}
                 className="flex flex-wrap items-center gap-3 pt-2"
               >
-                <EditorialLink href="/work" variant="button">
-                  Explore My Work
+                <EditorialLink href="/projects" variant="button">
+                  Explore projects
                 </EditorialLink>
-                <EditorialLink href="/experience" variant="ghost">
-                  Experience &amp; Training
+                <EditorialLink href="/education" variant="ghost">
+                  Education &amp; activities
                 </EditorialLink>
                 <a
                   href={SITE_META.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-cobalt hover:text-fg"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] border border-border-strong text-fg-muted transition-colors hover:border-cobalt hover:text-cobalt"
                 >
                   <GitHubIcon className="h-4 w-4" />
                 </a>
@@ -86,89 +83,96 @@ export default function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-cobalt hover:text-fg"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-control)] border border-border-strong text-fg-muted transition-colors hover:border-cobalt hover:text-cobalt"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                 </a>
               </ScrollReveal>
             </div>
 
-            {/* Curated replaceable portrait slot — zero AI face or stock image */}
-            <ScrollReveal trigger="mount" delay={0.22} className="lg:col-span-5">
-              <div className="relative mx-auto max-w-[400px]">
-                <div
-                  aria-hidden="true"
-                  className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl border border-cobalt/35 bg-cobalt/10"
-                />
-                <figure className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-3xl border border-border-strong bg-midnight p-6 text-paper">
-                  <div
-                    aria-hidden="true"
-                    className="dot-grid-light pointer-events-none absolute inset-0 opacity-35"
+            {/* Real editorial portrait photograph */}
+            <ScrollReveal
+              trigger="mount"
+              delay={0.14}
+              className="lg:col-span-6 xl:col-span-5"
+            >
+              <figure className="group relative mx-auto w-full max-w-[440px] lg:ml-auto lg:mr-0 lg:max-w-[460px]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-panel)] border border-border-strong bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                  <Image
+                    src="/portrait.jpg"
+                    alt="Akanksha Kulkarni speaking at the VIT Chennai podium in front of the How Hackers Really Hack Edition 5 stage screen"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 440px, 460px"
+                    className="object-cover object-[28%_16%] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
 
-                  <div className="relative z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-paper/60">
-                    <span>Portrait · Replaceable</span>
-                    <span className="text-citrus">{SITE_META.monogram}</span>
-                  </div>
+                  {/* Subtle dark vignette at bottom edge for cohesive dark integration */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian/80 via-obsidian/25 to-transparent"
+                  />
 
-                  {/* Architectural monogram emblem awaiting public/portrait.jpg */}
-                  <div className="relative z-10 my-auto flex flex-col items-center justify-center gap-4">
-                    <div className="h-52 w-52 text-paper">
-                      <OrbitTriadGlyph />
-                    </div>
-                    <p className="max-w-[26ch] text-center font-mono text-[10px] uppercase tracking-[0.12em] text-paper/55">
-                      Add your photo at{" "}
-                      <code className="text-citrus">public/portrait.jpg</code>
-                    </p>
-                  </div>
+                  {/* Restrained registration corner ticks matching site language */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3.5 top-3.5 h-3.5 w-3.5 border-l border-t border-lime/65"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3.5 top-3.5 h-3.5 w-3.5 border-r border-t border-lime/65"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-coral/70"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-coral/70"
+                  />
+                </div>
 
-                  <figcaption className="relative z-10 flex items-end justify-between border-t border-paper/15 pt-4">
-                    <div>
-                      <p className="font-editorial text-2xl leading-none text-paper">
-                        {SITE_META.name}
-                      </p>
-                      <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-paper/55">
-                        VIT Chennai · Pune
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-citrus/15 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-citrus">
-                      2024–2028
-                    </span>
-                  </figcaption>
-                </figure>
-              </div>
+                <figcaption className="mt-3 flex items-baseline justify-between gap-4 px-1">
+                  <span className="font-display text-sm font-bold text-fg">
+                    {SITE_META.name}
+                  </span>
+                  <span className="font-mono text-[11px] text-fg-subtle">
+                    {SITE_META.locationNote}
+                  </span>
+                </figcaption>
+              </figure>
             </ScrollReveal>
           </div>
         </Container>
       </section>
 
-      {/* Personal perspective / how I think & what I'm exploring */}
-      <section className="border-t border-border bg-surface-alt py-20 sm:py-24">
+      {/* Interests */}
+      <section className="border-b border-border bg-surface-alt py-16 sm:py-20">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-4">
-              <p className="text-mono-label text-cobalt-bright">
-                Perspective
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="space-y-3 lg:col-span-4">
+              <p className="font-mono text-xs font-medium text-teal">
+                What pulls me in
               </p>
               <h2 className="text-display-section text-fg">
-                How I think about <em className="italic text-coral">building</em>.
+                Areas I keep returning to.
               </h2>
             </div>
 
-            <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
+            <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
               {TECHNICAL_INTERESTS.map((interest, idx) => (
                 <ScrollReveal
                   key={interest.index}
-                  delay={idx * 0.06}
-                  className="space-y-3 border-t border-border-strong pt-5"
+                  delay={idx * 0.05}
+                  className="space-y-2.5 border-t border-border-strong pt-5"
                 >
-                  <span className="font-mono text-xs text-cobalt-bright tabular-nums">
+                  <span className="font-mono text-xs text-coral-ink tabular-nums">
                     {interest.index}
                   </span>
-                  <h3 className="font-editorial text-2xl text-fg sm:text-3xl">
+                  <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-fg sm:text-xl">
                     {interest.title}
                   </h3>
-                  <p className="text-sm leading-[1.7] text-fg-muted">
+                  <p className="text-[14.5px] leading-[1.72] text-fg-muted">
                     {interest.description}
                   </p>
                 </ScrollReveal>
@@ -178,61 +182,20 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Interactive Education Timeline */}
-      <section className="bg-bg py-20 sm:py-28">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-4">
-              <p className="text-mono-label text-citrus">Education</p>
-              <h2 className="text-display-section text-fg">
-                Academic <em className="italic text-cobalt-bright">foundation</em>.
-              </h2>
-              <p className="max-w-[34ch] text-sm leading-relaxed text-fg-muted">
-                From Pune to VIT Chennai — building core computer science
-                foundations alongside applied AI, software projects, and student
-                leadership.
-              </p>
-            </div>
-
-            <div className="lg:col-span-8">
-              <EducationTimeline />
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Operating Principles closer */}
-      <section className="border-t border-border bg-surface-alt py-20">
-        <Container>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-mono-label text-fg-subtle">Principles</p>
-              <h2 className="text-display-section mt-2 text-fg">
-                What guides the work.
-              </h2>
-            </div>
-            <EditorialLink href="/contact" variant="button">
-              Say hello
+      {/* Pointer to Education & Experience */}
+      <section className="bg-obsidian py-12">
+        <Container className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[15px] text-fg-muted">
+            Academic history, campus leadership, and internships live on their
+            own pages.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <EditorialLink href="/education" variant="ghost">
+              Education
             </EditorialLink>
-          </div>
-
-          <div className="grid border-l border-t border-border md:grid-cols-2">
-            {PRINCIPLES.map((principle) => (
-              <div
-                key={principle.index}
-                className="space-y-3 border-b border-r border-border bg-bg/40 p-7 sm:p-9"
-              >
-                <span className="font-mono text-xs text-coral tabular-nums">
-                  {principle.index}
-                </span>
-                <h3 className="font-editorial text-2xl text-fg sm:text-3xl">
-                  {principle.title}
-                </h3>
-                <p className="text-sm leading-[1.7] text-fg-muted">
-                  {principle.description}
-                </p>
-              </div>
-            ))}
+            <EditorialLink href="/experience" variant="ghost">
+              Experience
+            </EditorialLink>
           </div>
         </Container>
       </section>

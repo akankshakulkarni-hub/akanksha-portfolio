@@ -1,28 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, IBM_Plex_Mono, Syne } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { AppProviders } from "@/components/layout/theme-provider";
 import { SiteHeader } from "@/components/navigation/site-header";
 import { SITE_META } from "@/data/site";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+const syne = Syne({
+  weight: ["500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-instrument-serif",
+  variable: "--font-syne",
   display: "swap",
 });
 
-const geistSans = Geist({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
+  weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -40,28 +40,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#101522" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F2EA" },
-  ],
+  themeColor: "#0c0f14",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${syne.variable} ${geist.variable} ${ibmPlexMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-bg text-fg font-sans antialiased overflow-x-clip">
+      <body className="flex min-h-full flex-col overflow-x-clip bg-obsidian font-sans text-ivory antialiased">
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
         <AppProviders>
-          <div
-            aria-hidden="true"
-            className="grain-overlay pointer-events-none fixed inset-0 z-50"
-          />
           <SiteHeader />
           <main id="main-content" className="flex flex-1 flex-col">
             {children}

@@ -11,8 +11,8 @@ import { EDITORIAL_EASE, EDITORIAL_SPRING } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Interactive "What I Work Across" explorer.
- * Connects each discipline directly to verified projects and experience.
+ * Interactive "What I work across" explorer connecting each discipline to
+ * concrete projects and experience.
  */
 export function WorkDomainsSection() {
   const [activeId, setActiveId] = useState(WORK_DOMAINS[0].id);
@@ -28,18 +28,18 @@ export function WorkDomainsSection() {
       <Container>
         <div className="grid gap-6 pb-12 lg:grid-cols-12 lg:items-end">
           <div className="space-y-4 lg:col-span-7">
-            <p className="text-mono-label flex items-center gap-3 text-fg-subtle">
-              <span className="h-2 w-2 rounded-full bg-coral" aria-hidden="true" />
-              <span>03 / What I Work Across</span>
+            <p className="text-mono-label text-vermilion">
+              How I think &amp; build
             </p>
             <h2 id="domains-heading" className="text-display-section text-fg">
-              Disciplines connected by{" "}
-              <em className="italic text-coral">real builds</em>.
+              Four lenses, connected by{" "}
+              <span className="text-vermilion">real builds</span>.
             </h2>
           </div>
           <p className="max-w-[44ch] text-sm leading-relaxed text-fg-muted sm:text-base lg:col-span-5">
-            Select any focus area to see the concrete projects, notebooks, and
-            leadership experience backing it.
+            From AI workflows and data experiments to full-stack products and
+            the business context around them — pick a lens to see the concrete
+            work behind it.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export function WorkDomainsSection() {
                   aria-selected={isSelected}
                   onClick={() => setActiveId(domain.id)}
                   className={cn(
-                    "relative flex shrink-0 items-center justify-between gap-4 rounded-2xl border px-4 py-3.5 text-left transition-colors lg:w-full lg:px-5 lg:py-4",
+                    "relative flex shrink-0 items-center justify-between gap-4 rounded-lg border px-4 py-3.5 text-left transition-colors lg:w-full lg:px-5 lg:py-4",
                     isSelected
                       ? "border-transparent text-fg"
                       : "border-border bg-bg/40 text-fg-muted hover:border-border-strong hover:text-fg"
@@ -71,10 +71,10 @@ export function WorkDomainsSection() {
                       layoutId="domain-active-card"
                       transition={EDITORIAL_SPRING}
                       className={cn(
-                        "absolute inset-0 rounded-2xl border bg-surface",
-                        domain.tone === "cobalt" && "border-cobalt/65",
-                        domain.tone === "citrus" && "border-citrus/70",
-                        domain.tone === "coral" && "border-coral/65"
+                        "absolute inset-0 rounded-lg border bg-surface",
+                        domain.tone === "vermilion" && "border-vermilion/65",
+                        domain.tone === "bottle" && "border-bottle/70",
+                        domain.tone === "ink" && "border-ink/65"
                       )}
                     />
                   )}
@@ -82,13 +82,7 @@ export function WorkDomainsSection() {
                     <span
                       className={cn(
                         "font-mono text-[10.5px] tabular-nums",
-                        isSelected
-                          ? domain.tone === "citrus"
-                            ? "text-fg dark:text-citrus"
-                            : domain.tone === "coral"
-                              ? "text-coral"
-                              : "text-cobalt-bright"
-                          : "text-fg-subtle"
+                        isSelected ? "text-vermilion" : "text-fg-subtle"
                       )}
                     >
                       {domain.index}
@@ -102,7 +96,7 @@ export function WorkDomainsSection() {
                     className={cn(
                       "relative z-10 hidden h-4 w-4 shrink-0 transition-transform lg:block",
                       isSelected
-                        ? "translate-x-0.5 -translate-y-0.5 text-cobalt-bright"
+                        ? "translate-x-0.5 -translate-y-0.5 text-vermilion"
                         : "text-fg-subtle"
                     )}
                   />
@@ -120,7 +114,7 @@ export function WorkDomainsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                className="flex h-full flex-col justify-between gap-8 rounded-3xl border border-border-strong bg-surface p-7 sm:p-10"
+                className="flex h-full flex-col justify-between gap-8 rounded-xl border border-border-strong bg-surface p-7 sm:p-10"
               >
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -128,13 +122,13 @@ export function WorkDomainsSection() {
                       Domain {active.index}
                     </Tag>
                     {active.connectedExperience && (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.11em] text-fg-subtle">
+                      <span className="font-mono text-[10px] text-fg-subtle">
                         {active.connectedExperience}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-editorial text-3xl leading-[1.08] text-fg sm:text-4xl">
+                  <h3 className="font-display text-3xl leading-[1.08] text-fg sm:text-4xl">
                     {active.title}
                   </h3>
 
@@ -152,9 +146,9 @@ export function WorkDomainsSection() {
                           aria-hidden="true"
                           className={cn(
                             "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
-                            active.tone === "citrus" && "bg-citrus",
-                            active.tone === "coral" && "bg-coral",
-                            active.tone === "cobalt" && "bg-cobalt"
+                            active.tone === "bottle" && "bg-bottle",
+                            active.tone === "ink" && "bg-ink",
+                            active.tone === "vermilion" && "bg-vermilion"
                           )}
                         />
                         <span>{bullet}</span>
@@ -166,20 +160,20 @@ export function WorkDomainsSection() {
                 {/* Connected real projects */}
                 <div className="space-y-3 border-t border-border pt-6">
                   <p className="text-mono-label text-fg-subtle">
-                    Connected Projects
+                    Connected projects
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {active.connectedProjects.map((proj) => (
                       <Link
                         key={proj.href}
                         href={proj.href}
-                        className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-bg/70 px-4 py-3 transition-colors hover:border-cobalt hover:bg-cobalt-soft"
+                        className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-bg/70 px-4 py-3 transition-colors hover:border-vermilion hover:bg-vermilion-soft"
                       >
                         <div>
                           <p className="text-sm font-medium text-fg">
                             {proj.label}
                           </p>
-                          <p className="font-mono text-[10px] uppercase tracking-[0.09em] text-fg-subtle">
+                          <p className="font-mono text-[10px] text-fg-subtle">
                             {proj.note}
                           </p>
                         </div>

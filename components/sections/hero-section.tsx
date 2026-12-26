@@ -1,162 +1,144 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowDown } from "lucide-react";
-import { ScrollReveal } from "@/components/animations/scroll-reveal";
-import { TextReveal } from "@/components/animations/text-reveal";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { HeroTileGlobe } from "@/components/hero/hero-tile-globe";
 import { Container } from "@/components/layout/container";
-import { HeroSystemWidget } from "@/components/sections/hero-system-widget";
-import { EditorialLink } from "@/components/ui/editorial-link";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/social-icons";
 import { SITE_META } from "@/data/site";
+import { EDITORIAL_EASE } from "@/lib/motion";
 
+/**
+ * Balanced, warm, playful studio hero:
+ * - Left: calm, properly scaled introduction + single canonical positioning statement
+ * - Right: compact 48-panel spherical HeroTileGlobe replacing the original diagram
+ */
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 36]);
-
   return (
     <section
-      ref={sectionRef}
       aria-labelledby="hero-heading"
-      className="relative overflow-x-clip bg-bg"
+      className="relative flex min-h-[calc(100svh-var(--header-height))] flex-col justify-between overflow-x-clip bg-obsidian text-ivory"
     >
-      {/* Subtle architectural dot field */}
-      <div
-        aria-hidden="true"
-        className="dot-grid pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_68%_36%,black_12%,transparent_72%)]"
-      />
+      {/* Subtle tonal atmosphere (no neon, no harsh blobs) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-grid-lines opacity-45" />
+        <div className="absolute inset-0 bg-grain" />
+        <div className="absolute right-[4%] top-[8%] h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(88,169,161,0.12),transparent_68%)]" />
+        <div className="absolute bottom-[-8%] left-[-6%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(217,100,65,0.1),transparent_66%)]" />
+      </div>
 
-      <Container className="relative z-10 flex min-h-[calc(100svh-74px)] flex-col justify-between py-10 sm:py-14 lg:py-16">
-        {/* Main asymmetrical split */}
-        <div className="my-auto grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          <motion.div
-            style={{ y: textY }}
-            className="space-y-7 lg:col-span-7"
-          >
-            <ScrollReveal trigger="mount" delay={0.04} y={10}>
-              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-border-strong bg-surface/70 px-3.5 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-citrus" aria-hidden="true" />
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-fg">
-                  {SITE_META.name}
-                </span>
-                <span className="h-3 w-px bg-border-strong" aria-hidden="true" />
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-subtle">
-                  {SITE_META.locationNote}
-                </span>
-              </div>
-            </ScrollReveal>
+      <Container className="relative z-10 my-auto py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left editorial introduction */}
+          <div className="space-y-6 lg:col-span-6">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.06, ease: EDITORIAL_EASE }}
+              className="inline-flex items-center gap-2.5 font-mono text-xs text-ivory/70"
+            >
+              <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
+              <span>{SITE_META.locationNote}</span>
+            </motion.p>
 
-            <h1 id="hero-heading" className="text-display-hero text-fg">
-              <TextReveal trigger="mount" delay={0.08}>
-                Product-minded
-              </TextReveal>
-              <TextReveal trigger="mount" delay={0.15}>
-                technologist building at
-              </TextReveal>
-              <TextReveal trigger="mount" delay={0.22}>
-                the intersection of{" "}
-                <em className="italic text-cobalt-bright">AI,</em>
-              </TextReveal>
-              <TextReveal trigger="mount" delay={0.29}>
-                <em className="italic text-fg">software</em> and{" "}
-                <em className="italic text-coral">business.</em>
-              </TextReveal>
+            <h1 id="hero-heading" className="space-y-0.5">
+              <span className="block overflow-hidden pb-2.5 pt-0.5 -mb-1.5">
+                <motion.span
+                  initial={{ y: "108%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, delay: 0.1, ease: EDITORIAL_EASE }}
+                  className="block font-display text-[clamp(2.35rem,4.6vw,3.95rem)] font-bold leading-[1.12] tracking-[-0.03em] text-ivory"
+                >
+                  Akanksha
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-2.5 pt-0.5 -mb-1.5">
+                <motion.span
+                  initial={{ y: "108%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.72, delay: 0.18, ease: EDITORIAL_EASE }}
+                  className="block font-display text-[clamp(2.35rem,4.6vw,3.95rem)] font-bold leading-[1.12] tracking-[-0.03em] text-terracotta"
+                >
+                  Kulkarni
+                </motion.span>
+              </span>
             </h1>
 
-            <ScrollReveal trigger="mount" delay={0.38}>
-              <p className="max-w-[54ch] text-base leading-[1.7] text-fg-muted sm:text-[1.08rem]">
-                {SITE_META.heroSubheadline}
-              </p>
-            </ScrollReveal>
+            <motion.div
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.75, delay: 0.28, ease: EDITORIAL_EASE }}
+              className="h-px w-20 origin-left bg-brass/70"
+            />
 
-            <ScrollReveal
-              trigger="mount"
-              delay={0.46}
-              className="flex flex-wrap items-center gap-3 pt-1"
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3, ease: EDITORIAL_EASE }}
+              className="max-w-[44ch] text-[1.125rem] leading-[1.52] text-ivory/92 sm:text-[1.25rem]"
             >
-              <EditorialLink href="/work" variant="button">
-                Explore Work
-              </EditorialLink>
-              <EditorialLink href="/about" variant="ghost" icon="none">
-                My Background
-              </EditorialLink>
+              Product-minded technologist building at the intersection of AI,
+              software and business.
+            </motion.p>
 
-              <div className="flex items-center gap-2 pl-1">
-                <a
-                  href={SITE_META.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Akanksha Kulkarni on GitHub"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-cobalt hover:bg-cobalt-soft hover:text-fg"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                </a>
-                <a
-                  href={SITE_META.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Akanksha Kulkarni on LinkedIn"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-fg-muted transition-colors hover:border-cobalt hover:bg-cobalt-soft hover:text-fg"
-                >
-                  <LinkedInIcon className="h-4 w-4" />
-                </a>
-              </div>
-            </ScrollReveal>
-          </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.38, ease: EDITORIAL_EASE }}
+              className="max-w-[48ch] text-[15px] leading-[1.72] text-ivory/65"
+            >
+              I enjoy turning vague, tricky ideas into structured software —
+              connecting applied AI, solid engineering, and practical judgment.
+            </motion.p>
 
-          {/* Interactive focal system visual */}
-          <ScrollReveal
-            trigger="mount"
-            delay={0.24}
-            y={20}
-            className="lg:col-span-5"
-          >
-            <HeroSystemWidget />
-          </ScrollReveal>
-        </div>
-
-        {/* Bottom quick-fact ribbon */}
-        <ScrollReveal
-          trigger="mount"
-          delay={0.55}
-          y={10}
-          className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5"
-        >
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-subtle">
-            <span>
-              <strong className="font-medium text-fg">FolioAI</strong> · Full-Stack
-            </span>
-            <span className="hidden text-border-strong sm:inline" aria-hidden="true">
-              /
-            </span>
-            <span>
-              <strong className="font-medium text-fg">RelayDesk</strong> · Agentic AI
-            </span>
-            <span className="hidden text-border-strong sm:inline" aria-hidden="true">
-              /
-            </span>
-            <span>
-              <strong className="font-medium text-fg">Celebal</strong> · DS Intern
-            </span>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.46, ease: EDITORIAL_EASE }}
+              className="flex flex-wrap items-center gap-3 pt-2"
+            >
+              <Link
+                href="/projects"
+                className="group inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-terracotta px-5 py-2.5 font-mono text-[12.5px] font-medium text-ink transition-colors hover:bg-teal"
+              >
+                <span>Explore projects</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+              <Link
+                href="/about"
+                className="group inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-ivory/25 px-5 py-2.5 font-mono text-[12.5px] text-ivory/85 transition-colors hover:border-teal hover:text-teal"
+              >
+                <span>About me</span>
+                <ArrowDownRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
+              </Link>
+            </motion.div>
           </div>
 
-          <a
-            href="#thesis"
-            className="group inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.13em] text-fg-muted transition-colors hover:text-cobalt-bright"
-          >
-            <span>Scroll to explore</span>
-            <ArrowDown
-              aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5"
-            />
-          </a>
-        </ScrollReveal>
+          {/* Right compact 48-panel spherical 3D tile globe */}
+          <div className="lg:col-span-6">
+            <HeroTileGlobe />
+          </div>
+        </div>
+      </Container>
+
+      {/* Quiet bottom chapter indicator */}
+      <Container className="relative z-10 flex items-center justify-between gap-4 border-t border-ivory/10 py-5 font-mono text-[11px] text-ivory/45">
+        <span>Scroll to explore</span>
+        <div className="flex items-center gap-5">
+          <Link href="/education" className="transition-colors hover:text-teal">
+            Education
+          </Link>
+          <Link href="/experience" className="transition-colors hover:text-terracotta">
+            Experience
+          </Link>
+        </div>
       </Container>
     </section>
   );

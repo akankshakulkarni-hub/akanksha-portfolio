@@ -30,12 +30,12 @@ export const EDITORIAL_SPRING: Transition = {
 };
 
 /**
- * Always use `amount: "some"` so tall blocks on mobile or short viewports
- * never remain stuck invisible.
+ * Always use `amount: 0` so elements trigger as soon as a single pixel enters
+ * the viewport and never remain stuck invisible on fast scroll or short screens.
  */
 export const VIEWPORT_ONCE = {
   once: true,
-  amount: "some" as const,
+  amount: 0 as const,
 };
 
 export const STAGGER_STEP = 0.07;

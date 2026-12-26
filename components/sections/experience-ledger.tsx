@@ -16,18 +16,15 @@ export function ExperienceLedger() {
       <Container>
         <div className="flex flex-col justify-between gap-6 border-b border-border pb-10 lg:flex-row lg:items-end">
           <div className="space-y-4">
-            <p className="text-mono-label flex items-center gap-3 text-fg-subtle">
-              <span className="h-2 w-2 rounded-full bg-cobalt" aria-hidden="true" />
-              <span>04 / Experience Snapshot</span>
-            </p>
+            <p className="text-mono-label text-vermilion">On the record</p>
             <h2 id="experience-heading" className="text-display-section text-fg">
-              Practical experience &amp;{" "}
-              <em className="italic text-coral">involvement</em>.
+              Experience, leadership &amp;{" "}
+              <span className="text-vermilion">involvement</span>.
             </h2>
           </div>
 
           <EditorialLink href="/experience" variant="ghost">
-            Full Experience &amp; Certifications
+            Full experience &amp; certification
           </EditorialLink>
         </div>
 
@@ -36,7 +33,7 @@ export function ExperienceLedger() {
             <ScrollReveal key={item.id} delay={idx * 0.05}>
               <Link
                 href="/experience"
-                className="group grid items-center gap-4 rounded-xl py-7 transition-colors duration-200 hover:bg-surface/55 sm:px-4 md:grid-cols-12 md:gap-8"
+                className="group grid items-center gap-4 rounded-lg py-7 transition-colors duration-200 hover:bg-surface/55 sm:px-4 md:grid-cols-12 md:gap-8"
               >
                 <div className="flex flex-wrap items-center gap-2.5 md:col-span-3">
                   <Tag variant={item.tone} dot={item.status === "ongoing"}>
@@ -48,10 +45,10 @@ export function ExperienceLedger() {
                 </div>
 
                 <div className="space-y-1 md:col-span-4">
-                  <h3 className="font-editorial text-2xl leading-[1.08] text-fg transition-colors group-hover:text-cobalt-bright sm:text-3xl">
+                  <h3 className="font-display text-2xl leading-[1.08] text-fg transition-colors group-hover:text-vermilion sm:text-3xl">
                     {item.organization}
                   </h3>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.11em] text-fg-muted">
+                  <p className="font-mono text-[10.5px] text-fg-muted">
                     {item.role}
                   </p>
                 </div>
@@ -63,7 +60,7 @@ export function ExperienceLedger() {
                 <div className="hidden justify-end md:col-span-1 md:flex">
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="h-4 w-4 text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-citrus"
+                    className="h-4 w-4 text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-vermilion"
                   />
                 </div>
               </Link>
@@ -74,4 +71,3 @@ export function ExperienceLedger() {
     </section>
   );
 }
-

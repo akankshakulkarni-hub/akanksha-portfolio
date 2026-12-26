@@ -18,50 +18,49 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     index: "01",
     role: "Data Science Intern",
     organization: "Celebal Technologies",
+    organizationNote: {
+      before:
+        "A global technology company specialising in enterprise AI, data and cloud solutions, Celebal Technologies has grown to a team of ",
+      emphasis: "3,000+",
+      after: " professionals.",
+    },
     category: "Internship",
     periodLabel: "May–July 2026",
     status: "completed",
     statusLabel: "Internship",
-    tone: "cobalt",
+    tone: "vermilion",
     summary:
-      "Applied ML and deep learning internship spanning EV forecasting, customer intelligence, CIFAR-10 ANN/CNN comparisons, sequence models (RNN, LSTM, GRU), an MNIST denoising autoencoder, and the Smart Grid Optimization capstone.",
-    focus: [
-      "EV Forecasting",
-      "Customer Intelligence",
-      "ANN / CNN / RNN / LSTM / GRU",
-      "Autoencoders",
-      "Smart Grid Optimization",
-    ],
+"Applied ML and deep learning internship spanning EV forecasting, customer intelligence, CIFAR-10 ANN/CNN comparisons, sequence models (RNN, LSTM, GRU), an MNIST denoising autoencoder, and the Smart Grid Optimization capstone.",
     metrics: [
       {
         label: "EV Forecasting",
         value: "R² 0.89",
-        note: "Previously reported notebook figure",
+        note: "Experimental notebook result",
       },
       {
         label: "CIFAR-10",
         value: "~72% vs ~42%",
-        note: "CNN vs. ANN approximate accuracy",
+        note: "CNN vs. ANN experimental accuracy",
       },
       {
         label: "MNIST Autoencoder",
         value: "~89% lower MSE",
-        note: "Previously reported denoising result",
+        note: "Experimental denoising result",
       },
     ],
     detailsNote:
-      "Reported figures reflect notebook internship experiments — not production deployments.",
+"Reported figures reflect experimental internship notebook results — not production benchmarks or deployed model metrics.",
     assignments: [
       {
         id: "ev-forecasting",
         title: "EV Delivery Forecasting",
         tag: "Regression · ML",
         objective:
-          "Forecast electric vehicle delivery demand from historical dataset features.",
+"Forecast electric vehicle delivery demand from historical dataset features.",
         approach:
-          "Exploratory analysis, feature preparation, and supervised regression inside a reproducible notebook.",
-        tools: ["Python", "Jupyter Notebook", "Classical ML"],
-        result: "Previously reported R²: 0.89.",
+"Exploratory analysis, feature preparation, and supervised regression inside a reproducible notebook.",
+        tools: ["Python","Jupyter Notebook","Classical ML"],
+        result: "Experimental notebook result: R² 0.89.",
         link: {
           label: "Repository",
           href: "https://github.com/akankshakulkarni-hub/data-science-projects-akankshakulkarni",
@@ -73,53 +72,53 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         title: "Customer Intelligence System",
         tag: "Classification & Clustering",
         objective:
-          "Combine supervised classification and unsupervised clustering to analyze customer segments.",
+"Combine supervised classification and unsupervised clustering to analyze customer segments.",
         approach:
-          "Structured preprocessing, segmentation, and classification pipelines.",
-        tools: ["Python", "Classification", "Clustering"],
+"Structured preprocessing, segmentation, and classification pipelines.",
+        tools: ["Python","Classification","Clustering"],
       },
       {
         id: "cifar10",
         title: "CIFAR-10 Image Classification",
         tag: "ANN vs. CNN",
         objective:
-          "Compare a fully connected ANN baseline against a CNN on CIFAR-10.",
+"Compare a fully connected ANN baseline against a CNN on CIFAR-10.",
         approach:
-          "Trained and evaluated both architectures under comparable notebook workflows.",
-        tools: ["Python", "ANN", "CNN"],
+"Trained and evaluated both architectures under comparable notebook workflows.",
+        tools: ["Python","ANN","CNN"],
         result:
-          "CNN reached ~72% accuracy versus ~42% for the ANN.",
+"Experimental result: CNN reached ~72% accuracy versus ~42% for the ANN.",
       },
       {
         id: "sequence-models",
         title: "RNN, LSTM & GRU Implementations",
         tag: "Sequence Modeling",
         objective:
-          "Compare recurrent architectures and gating mechanisms on sequence tasks.",
+"Compare recurrent architectures and gating mechanisms on sequence tasks.",
         approach:
-          "Implemented RNN, LSTM, and GRU variants alongside deep learning text generation work.",
-        tools: ["Python", "RNN", "LSTM", "GRU"],
+"Implemented RNN, LSTM, and GRU variants alongside deep learning text generation work.",
+        tools: ["Python","RNN","LSTM","GRU"],
       },
       {
         id: "mnist-autoencoder",
         title: "MNIST Denoising Autoencoder",
         tag: "Autoencoder",
         objective:
-          "Reconstruct clean MNIST digits from noisy inputs.",
+"Reconstruct clean MNIST digits from noisy inputs.",
         approach:
-          "Trained a denoising autoencoder minimizing MSE reconstruction loss.",
-        tools: ["Python", "Autoencoder", "Deep Learning"],
-        result: "Approximately 89% lower MSE reported.",
+"Trained a denoising autoencoder minimizing MSE reconstruction loss.",
+        tools: ["Python","Autoencoder","Deep Learning"],
+        result: "Experimental result: approximately 89% lower MSE.",
       },
       {
         id: "smart-grid",
         title: "Smart Grid Optimization",
         tag: "Capstone",
         objective:
-          "Analyze half-hourly smart meter readings (~5,500 London households) for forecasting, anomaly detection, and insights.",
+"Analyze half-hourly smart meter readings (~5,500 London households) for forecasting, anomaly detection, and insights.",
         approach:
-          "Full methodology and repository details are documented in the Data Science Projects case study.",
-        tools: ["Python", "Forecasting", "Clustering", "RAG"],
+"Full methodology and repository details are documented in the Data Science Projects case study.",
+        tools: ["Python","Forecasting","Clustering","RAG"],
         link: {
           label: "Case Study",
           href: "/work/data-science-projects",
@@ -131,79 +130,33 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     id: "microsoft-innovations-club",
     index: "02",
     role: "Events Head, Board Member & Core Cabinet",
-    organization: "Microsoft Innovations Club — VIT Chennai",
+    organization: "Microsoft Innovations Club",
     category: "Leadership",
     periodLabel: "2025–Present",
     status: "ongoing",
     statusLabel: "Supporting Role",
-    tone: "coral",
+    tone: "ink",
     summary:
-      "Supporting student club involvement across event planning, team coordination, and stakeholder communication — including team participation around HHRH 5.0, FormulaAI, and TechnoVIT 2026.",
-    focus: ["Events Head", "Board Member", "Core Cabinet"],
+"Helping Microsoft Innovations Club run events, coordinate teams and keep stakeholders in the loop — including team participation around HHRH 5.0, FormulaAI, and TechnoVIT 2026.",
     detailsNote:
-      "Extracurricular organisational involvement — not employment. Initiatives reflect team participation, not sole independent ownership.",
-  },
-  {
-    id: "adriot-technologies-training",
-    index: "03",
-    role: "Building Agents with Agentic AI",
-    organization: "Adriot Technologies",
-    category: "Training",
-    periodLabel: "19 May–3 July 2026",
-    status: "completed",
-    statusLabel: "Training",
-    tone: "citrus",
-    summary:
-      "Structured training programme focused on designing and orchestrating agentic AI systems. Completed two hands-on builds: Smart College Assistant and RelayDesk (AI Customer Support Automation).",
-    focus: ["LangGraph", "LangChain", "RAG", "Agentic Workflows"],
-    detailsNote:
-      "Represented accurately as a structured training programme — not employment.",
-    assignments: [
-      {
-        id: "smart-college-assistant-item",
-        title: "Smart College Assistant",
-        tag: "LangChain + Tools",
-        objective:
-          "Build a conversational college assistant capable of delegating arithmetic accurately to calculator tools.",
-        approach:
-          "Integrated LangChain agent orchestration with deterministic calculator tool calls.",
-        tools: ["Python", "LangChain", "Calculator Tools"],
-        link: {
-          label: "Case Study",
-          href: "/work/smart-college-assistant",
-        },
-      },
-      {
-        id: "relaydesk-item",
-        title: "RelayDesk (AI Customer Support Automation)",
-        tag: "Multi-Agent + HITL",
-        objective:
-          "Orchestrate specialized support agents with RAG grounding, memory recall, and human supervisor sign-off for sensitive requests.",
-        approach:
-          "Built a LangGraph state graph using GPT-4o-mini, FAISS vector store, SQLite memory, and a console approval gate.",
-        tools: ["LangGraph", "LangChain", "GPT-4o-mini", "FAISS", "SQLite"],
-        link: {
-          label: "Case Study",
-          href: "/work/relaydesk",
-        },
-      },
-    ],
+"Extracurricular organisational involvement — not employment. Initiatives reflect team participation, not sole independent ownership.",
   },
 ];
 
 /**
+ * IBM certification record with direct certificate link.
  * Distinct from professional employment.
- * No IBM certificate assets were found in the workspace, so title, ID, date,
- * and verification URL are intentionally left unfabricated pending confirmation.
  */
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: "ibm-certification",
     issuer: "IBM",
-    title: "IBM Certification — exact title pending confirmation",
-    status: "details-pending",
-    periodLabel: "Date pending",
-    note: "No certificate PDF/image was found in this workspace. Confirm the exact title, completion date, credential ID, and verification URL to replace this placeholder.",
+    title: "IBM Certification",
+    status: "verified",
+    periodLabel: "",
+    credentialUrl:
+      "https://courses.ibmcep.cognitiveclass.ai/certificates/29501926c8374ef4bb2885103cc3db22",
+    note: "",
   },
 ];
 
@@ -212,16 +165,18 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     id: "vit-chennai",
     institution: "Vellore Institute of Technology, Chennai",
     location: "Chennai",
+    description:
+      "One of India's leading institutions for engineering and technology — VIT is ranked #16 in Engineering in the NIRF 2025 rankings.",
     credential: "B.Tech — Computer Science and Engineering (Core)",
     period: "2024–2028",
-    scoreLabel: "CGPA: 8.52 / 10",
-    note: "Previously reported figure.",
+    scoreLabel: "CGPA 8.52/10",
   },
   {
     id: "city-pride-pune",
     institution: "City Pride School, Pune",
     location: "Pune",
     credential: "Senior Secondary — Class XII",
+    board: "CBSE",
     period: "2022–2024",
     scoreLabel: "87.2%",
   },
@@ -230,6 +185,7 @@ export const EDUCATION_ITEMS: EducationItem[] = [
     institution: "Podar International School, Pune",
     location: "Pune",
     credential: "Secondary — Class X",
+    board: "ICSE",
     period: "2012–2022",
     scoreLabel: "94.4%",
   },
@@ -240,24 +196,24 @@ export const TECHNICAL_INTERESTS: InterestItem[] = [
     index: "01",
     title: "Intelligent Systems & AI",
     description:
-      "Understanding how routing, retrieval, memory, and human review turn language models into predictable workflows.",
+"How routing, retrieval, memory and human review turn language models into workflows you can actually reason about.",
   },
   {
     index: "02",
     title: "Application Engineering",
     description:
-      "Writing structured full-stack software with clear data schemas, reliable APIs, and calm user interfaces.",
+"Turning clear data models and API contracts into interfaces that feel calm to use — not just technically alive.",
   },
   {
     index: "03",
     title: "Applied Data & ML",
     description:
-      "Using baselines, honest evaluation, and reproducible notebooks to understand where ML genuinely helps.",
+"Baselines, honest evaluation and reproducible notebooks, because a model is only useful when you know its limits.",
   },
   {
     index: "04",
     title: "Technology & Business",
     description:
-      "Evaluating how technical decisions affect usability, adoption, operational trade-offs, and practical value.",
+"Reading the trade-offs behind technical choices: usability, adoption, operational cost and where value actually shows up.",
   },
 ];

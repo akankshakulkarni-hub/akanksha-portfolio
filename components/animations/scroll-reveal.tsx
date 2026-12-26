@@ -19,7 +19,7 @@ export function ScrollReveal({
   y = 18,
   trigger = "view",
 }: ScrollRevealProps) {
-  if (trigger === "mount") {
+  if (trigger ==="mount") {
     return (
       <motion.div
         className={cn(className)}

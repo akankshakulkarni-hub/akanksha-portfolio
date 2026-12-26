@@ -6,7 +6,7 @@ interface EditorialLinkProps {
   href: string;
   children: React.ReactNode;
   className?: string;
-  variant?: "inline" | "button" | "cobalt" | "ghost";
+  variant?: "inline" | "button" | "coral" | "lime" | "ghost" | "on-ink";
   icon?: "arrow" | "external" | "none";
   external?: boolean;
   onClick?: () => void;
@@ -25,25 +25,27 @@ export function EditorialLink({
     icon === "external" ? (
       <ArrowUpRight
         aria-hidden="true"
-        className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
       />
     ) : icon === "arrow" ? (
       <ArrowRight
         aria-hidden="true"
-        className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1"
+        className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
       />
     ) : null;
 
   const classes = cn(
-    "group relative inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.13em] transition-all duration-200",
+    "group relative inline-flex items-center gap-2 font-mono text-[13px] font-medium leading-none transition-colors duration-200",
     variant === "inline" &&
-      "pb-1 text-fg hover:text-cobalt after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-border-strong after:transition-colors after:duration-300 hover:after:bg-cobalt",
-    variant === "button" &&
-      "rounded-full border border-transparent bg-citrus px-5 py-3 text-midnight hover:bg-fg hover:text-bg dark:bg-citrus dark:text-midnight dark:hover:bg-paper",
-    variant === "cobalt" &&
-      "rounded-full border border-transparent bg-cobalt px-5 py-3 text-paper hover:bg-midnight dark:hover:bg-citrus dark:hover:text-midnight",
+      "pb-1 text-fg hover:text-coral-ink after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:bg-border-strong after:transition-colors after:duration-200 hover:after:bg-coral",
+    (variant === "button" || variant === "coral") &&
+      "rounded-[var(--radius-control)] border border-coral bg-coral px-5 py-3 text-ink hover:border-lime hover:bg-lime",
+    variant === "lime" &&
+      "rounded-[var(--radius-control)] border border-lime bg-lime px-5 py-3 text-ink hover:border-coral hover:bg-coral",
     variant === "ghost" &&
-      "rounded-full border border-border-strong px-5 py-3 text-fg hover:border-cobalt hover:bg-cobalt-soft hover:text-fg",
+      "rounded-[var(--radius-control)] border border-border-strong bg-transparent px-5 py-3 text-fg hover:border-ivory/70 hover:bg-surface",
+    variant === "on-ink" &&
+      "rounded-[var(--radius-control)] border border-ivory/30 bg-transparent px-5 py-3 text-ivory hover:border-lime hover:text-lime",
     className
   );
 

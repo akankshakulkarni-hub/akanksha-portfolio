@@ -1,13 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-type TagVariant =
-  | "default"
-  | "accent"
-  | "subtle"
-  | "cobalt"
-  | "citrus"
-  | "coral";
+type TagVariant = "default" | "accent" | "subtle" | "vermilion" | "bottle" | "ink" | "coral" | "lime";
 
 interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: TagVariant;
@@ -24,15 +18,14 @@ export function Tag({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.11em] whitespace-nowrap",
-        variant === "default" && "border-border bg-surface/60 text-fg-muted",
-        (variant === "accent" || variant === "cobalt") &&
-          "border-cobalt/40 bg-cobalt-soft text-cobalt-bright dark:text-cobalt-bright",
-        variant === "citrus" &&
-          "border-citrus/50 bg-citrus-soft text-fg dark:text-citrus",
-        variant === "coral" &&
-          "border-coral/45 bg-coral-soft text-coral",
-        variant === "subtle" && "border-border/75 text-fg-subtle",
+        "inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1 font-mono text-[11.5px] font-medium leading-none whitespace-nowrap",
+        variant === "default" && "border-border bg-surface text-fg-muted",
+        (variant === "accent" || variant === "vermilion" || variant === "coral") &&
+          "border-coral/40 bg-coral-soft text-coral-ink",
+        (variant === "bottle" || variant === "lime") &&
+          "border-ink/20 bg-lime text-ink",
+        variant === "ink" && "border-border-strong bg-surface text-ivory",
+        variant === "subtle" && "border-border text-fg-subtle",
         className
       )}
       {...props}
@@ -42,9 +35,9 @@ export function Tag({
           aria-hidden="true"
           className={cn(
             "h-1.5 w-1.5 rounded-full",
-            (variant === "accent" || variant === "cobalt") && "bg-cobalt",
-            variant === "citrus" && "bg-citrus",
-            variant === "coral" && "bg-coral",
+            (variant === "accent" || variant === "vermilion" || variant === "coral") && "bg-coral",
+            (variant === "bottle" || variant === "lime") && "bg-ink",
+            variant === "ink" && "bg-lime",
             (variant === "default" || variant === "subtle") && "bg-fg-subtle"
           )}
         />

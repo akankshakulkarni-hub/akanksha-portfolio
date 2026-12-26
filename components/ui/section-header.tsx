@@ -25,7 +25,7 @@ export function SectionHeader({
           <span>{label}</span>
         </p>
         {aside && (
-          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
+          <div className="font-mono text-[11px] text-fg-subtle">
             {aside}
           </div>
         )}

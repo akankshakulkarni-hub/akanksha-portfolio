@@ -44,18 +44,18 @@ export default async function CaseStudyPage({
   const nextProject = getNextProject(project.slug);
 
   return (
-    <article className="py-12 sm:py-20 lg:py-24">
+    <article className="bg-obsidian py-12 text-fg sm:py-20 lg:py-24">
       <Container>
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-subtle transition-colors hover:text-cobalt-bright"
+            className="group inline-flex items-center gap-2 font-mono text-xs text-fg-muted transition-colors hover:text-ember"
           >
             <ArrowLeft
               aria-hidden="true"
               className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1"
             />
-            <span>Back to project explorer</span>
+            <span>Back to the archive</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -64,7 +64,7 @@ export default async function CaseStudyPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-citrus px-4 py-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-midnight transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-ember px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:bg-acid"
               >
                 <span>Open Live Demo</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -75,23 +75,29 @@ export default async function CaseStudyPage({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg transition-colors hover:border-cobalt hover:bg-cobalt-soft"
+                className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-border-strong bg-surface px-4 py-2 font-mono text-xs text-fg transition-colors hover:border-ember hover:bg-ember-soft"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
                 <span>View on GitHub</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
+            {!project.repoUrl && (
+              <span className="inline-flex w-fit shrink-0 items-center rounded-[3px] border border-border bg-surface-alt px-2.5 py-1 font-mono text-[11px] text-fg-subtle">
+                No public repository
+              </span>
+            )}
           </div>
         </div>
 
         <header className="space-y-7 border-b border-border pb-12">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <Tag variant={project.plate.tone} dot>
               {project.statusLabel}
             </Tag>
             <Tag variant="subtle">{project.categoryLabel}</Tag>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
+            <span className="font-mono text-xs text-fg-subtle">
+              {project.index} / {String(PROJECTS.length).padStart(2, "0")} ·{" "}
               {project.contextLabel}
             </span>
           </div>
@@ -103,15 +109,11 @@ export default async function CaseStudyPage({
               </TextReveal>
             </h1>
             {project.subtitle && (
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt-bright">
+              <p className="font-mono text-xs text-vermilion">
                 {project.subtitle}
               </p>
             )}
           </div>
-
-          <p className="max-w-[64ch] text-lg leading-relaxed text-fg-muted sm:text-xl">
-            {project.tagline}
-          </p>
 
           <dl className="grid grid-cols-2 gap-6 border-t border-border pt-6 md:grid-cols-4">
             <div className="space-y-1.5">
@@ -138,35 +140,40 @@ export default async function CaseStudyPage({
           </dl>
         </header>
 
-        <ScrollReveal delay={0.12} className="my-12 sm:my-16">
+        <ScrollReveal delay={0.12} className="my-12 space-y-3 sm:my-16">
           <ProjectPlate
             plate={project.plate}
             title={project.shortTitle}
             statusLabel={project.statusLabel}
             aspect="wide"
           />
+          <p className="font-mono text-xs leading-relaxed text-fg-subtle">
+            {project.media && project.media.length > 0
+              ? `Repository visuals · ${project.media.length} asset${project.media.length > 1 ? "s" : ""}`
+              : "Architecture overview based on the project stack."}
+          </p>
         </ScrollReveal>
 
         <CaseStudyShell project={project} />
 
         <footer className="mt-24 border-t border-border pt-12">
-          <p className="text-mono-label text-fg-subtle">Next Case Study</p>
+          <p className="text-mono-label text-fg-subtle">Next in the archive</p>
           <Link
             href={`/work/${nextProject.slug}`}
-            className="group mt-4 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-border bg-surface/60 p-8 transition-colors hover:border-cobalt hover:bg-surface sm:p-10"
+            className="group mt-4 flex flex-wrap items-center justify-between gap-6 rounded-xl border border-border bg-surface/60 p-8 transition-colors hover:border-ember hover:bg-surface sm:p-10"
           >
             <div className="space-y-1.5">
-              <span className="font-mono text-xs text-cobalt-bright tabular-nums">
+              <span className="font-mono text-xs text-vermilion tabular-nums">
                 {nextProject.index} · {nextProject.categoryLabel}
               </span>
-              <p className="font-editorial text-3xl text-fg transition-colors group-hover:text-cobalt-bright sm:text-5xl">
+              <p className="font-display text-2xl font-bold tracking-[-0.025em] text-fg transition-colors group-hover:text-ember sm:text-4xl">
                 {nextProject.title}
               </p>
               {nextProject.subtitle && (
                 <p className="text-sm text-fg-muted">{nextProject.subtitle}</p>
               )}
             </div>
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-strong text-fg transition-all group-hover:border-citrus group-hover:bg-citrus group-hover:text-midnight">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-control)] border border-border-strong text-fg transition-colors group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
               <ArrowRight aria-hidden="true" className="h-5 w-5" />
             </span>
           </Link>

@@ -1,21 +1,31 @@
 import { ClosingCtaSection } from "@/components/sections/closing-cta-section";
-import { ExperienceLedger } from "@/components/sections/experience-ledger";
 import { HeroSection } from "@/components/sections/hero-section";
-import { SelectedWorkPinned } from "@/components/sections/selected-work-pinned";
-import { ThesisPinnedSection } from "@/components/sections/thesis-pinned-section";
-import { WorkDomainsSection } from "@/components/sections/work-domains-section";
-import { getFeaturedProjects } from "@/data/projects";
+import { HomeApproach } from "@/components/sections/home-approach";
+import { HomeWorkIndex } from "@/components/sections/home-work-index";
+import { PROJECTS } from "@/data/projects";
+
+/**
+ * Curated homepage Selected Work: EXACTLY 3 strongest, distinct projects:
+ * 1. FolioAI (full-stack architecture + BCNF PostgreSQL + simulated Socket.io)
+ * 2. RelayDesk (multi-agent LangGraph + FAISS RAG + HITL + verified assets)
+ * 3. RuralSafe Bhasha Bridge (multilingual civic UX + NumericGuard + Supabase)
+ */
+const HOMEPAGE_SLUGS = [
+  "folioai",
+  "relaydesk",
+  "ruralsafe-bhasha-bridge",
+] as const;
 
 export default function HomePage() {
-  const featuredProjects = getFeaturedProjects();
+  const selectedProjects = HOMEPAGE_SLUGS.map((slug) =>
+    PROJECTS.find((p) => p.slug === slug)
+  ).filter((p): p is (typeof PROJECTS)[number] => Boolean(p));
 
   return (
     <>
       <HeroSection />
-      <ThesisPinnedSection />
-      <SelectedWorkPinned projects={featuredProjects} />
-      <WorkDomainsSection />
-      <ExperienceLedger />
+      <HomeWorkIndex projects={selectedProjects} />
+      <HomeApproach />
       <ClosingCtaSection />
     </>
   );

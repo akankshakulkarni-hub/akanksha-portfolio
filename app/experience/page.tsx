@@ -1,71 +1,55 @@
 import type { Metadata } from "next";
-import { EducationTimeline } from "@/components/about/education-timeline";
-import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { TextReveal } from "@/components/animations/text-reveal";
 import { ExperienceTimeline } from "@/components/experience/experience-timeline";
 import { Container } from "@/components/layout/container";
 import { EditorialLink } from "@/components/ui/editorial-link";
 
 export const metadata: Metadata = {
-  title: "Experience",
+  title: "Experience & Internships",
   description:
-    "Interactive timeline of Akanksha Kulkarni's Data Science internship at Celebal Technologies, leadership at Microsoft Innovations Club, Agentic AI training at Adriot Technologies, and education.",
+    "Concise reverse-chronological timeline of internships and certifications.",
 };
 
 export default function ExperiencePage() {
   return (
-    <div className="py-14 sm:py-20 lg:py-24">
-      <Container>
-        <header className="space-y-6 pb-12">
-          <ScrollReveal trigger="mount" delay={0.04} y={10}>
-            <p className="text-mono-label flex items-center gap-3 text-fg-subtle">
-              <span className="h-2 w-2 rounded-full bg-cobalt" aria-hidden="true" />
-              <span>Interactive Timeline</span>
+    <div className="bg-obsidian text-fg">
+      <section className="border-b border-border py-14 sm:py-20">
+        <Container>
+          <header className="mb-12 border-b border-border pb-8">
+            <p className="font-mono text-xs font-medium text-lime">
+              Experience / Internships
             </p>
-          </ScrollReveal>
-          <h1 className="text-display-hero max-w-[16ch] text-fg">
-            <TextReveal trigger="mount" delay={0.08}>
-              Experience, leadership
-            </TextReveal>
-            <TextReveal trigger="mount" delay={0.16}>
-              &amp; <em className="italic text-coral">training</em>.
-            </TextReveal>
-          </h1>
-          <ScrollReveal trigger="mount" delay={0.24}>
-            <p className="max-w-[62ch] text-base leading-[1.75] text-fg-muted sm:text-lg">
-              Internships, student leadership, and structured training programs
-              are clearly distinguished below. Expand any assignment or
-              initiative card to explore objectives, approach, and verified
-              notes.
+            <h1 className="text-display-hero mt-2.5 max-w-[18ch] text-fg">
+              <TextReveal trigger="mount" delay={0.04}>
+                Internships &amp;{" "}
+                <span className="text-coral-ink">certifications.</span>
+              </TextReveal>
+            </h1>
+            <p className="mt-3 max-w-[54ch] text-[15px] leading-[1.72] text-fg-muted">
+              Latest first — concise summaries of roles, timelines, and skills.
+              Project deep dives live in the Projects section.
             </p>
-          </ScrollReveal>
-        </header>
+          </header>
 
-        <ExperienceTimeline />
+          <ExperienceTimeline />
+        </Container>
+      </section>
 
-        {/* Education Timeline */}
-        <section className="mt-24 border-t border-border pt-20">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-4">
-              <p className="text-mono-label text-citrus">Education</p>
-              <h2 className="text-display-section text-fg">
-                Academic <em className="italic text-cobalt-bright">path</em>.
-              </h2>
-              <p className="text-sm leading-relaxed text-fg-muted">
-                Vellore Institute of Technology, Chennai &amp; Pune.
-              </p>
-              <div className="pt-2">
-                <EditorialLink href="/about" variant="ghost">
-                  Read About Story
-                </EditorialLink>
-              </div>
-            </div>
-            <div className="lg:col-span-8">
-              <EducationTimeline />
-            </div>
+      <section className="bg-surface-alt py-12">
+        <Container className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[15px] text-fg-muted">
+            Technical projects and repository code live in Projects.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <EditorialLink href="/projects" variant="button">
+              View projects
+            </EditorialLink>
+            <EditorialLink href="/education" variant="ghost">
+              Education
+            </EditorialLink>
           </div>
-        </section>
-      </Container>
+        </Container>
+      </section>
     </div>
   );
 }

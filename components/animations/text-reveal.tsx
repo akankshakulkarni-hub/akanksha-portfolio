@@ -17,31 +17,46 @@ export function TextReveal({
   children,
   className,
   delay = 0,
-  duration = 0.8,
+  duration = 0.72,
   trigger = "view",
 }: TextRevealProps) {
-  return (
-    <span className={cn("block overflow-hidden pb-[0.06em]", className)}>
-      {trigger === "mount" ? (
+  if (trigger === "mount") {
+    return (
+      <span className={cn("block overflow-hidden pb-[0.22em] pt-[0.06em] -mb-[0.16em]", className)}>
         <motion.span
           className="block will-change-transform"
-          initial={{ y: "108%", opacity: 0 }}
+          initial={{ y: "105%", opacity: 0 }}
           animate={{ y: "0%", opacity: 1 }}
           transition={{ duration, delay, ease: EDITORIAL_EASE }}
         >
           {children}
         </motion.span>
-      ) : (
-        <motion.span
-          className="block will-change-transform"
-          initial={{ y: "108%", opacity: 0 }}
-          whileInView={{ y: "0%", opacity: 1 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration, delay, ease: EDITORIAL_EASE }}
-        >
-          {children}
-        </motion.span>
-      )}
-    </span>
+      </span>
+    );
+  }
+
+  // Trigger IntersectionObserver on the stationary outer mask so the shifted
+  // inner span never fails to intersect inside overflow:hidden containers.
+  return (
+    <motion.span
+      className={cn("block overflow-hidden pb-[0.22em] pt-[0.06em] -mb-[0.16em]", className)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={VIEWPORT_ONCE}
+    >
+      <motion.span
+        className="block will-change-transform"
+        variants={{
+          hidden: { y: "105%", opacity: 0 },
+          visible: {
+            y: "0%",
+            opacity: 1,
+            transition: { duration, delay, ease: EDITORIAL_EASE },
+          },
+        }}
+      >
+        {children}
+      </motion.span>
+    </motion.span>
   );
 }

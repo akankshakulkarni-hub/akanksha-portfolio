@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { MotionConfig } from "motion/react";
 
 interface AppProvidersProps {
@@ -9,14 +8,5 @@ interface AppProvidersProps {
 }
 
 export function AppProviders({ children }: AppProvidersProps) {
-  return (
-    <NextThemesProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem={false}
-      disableTransitionOnChange={false}
-    >
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </NextThemesProvider>
-  );
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

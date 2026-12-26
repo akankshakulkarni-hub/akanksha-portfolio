@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -15,14 +15,24 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
+const ITEMS = [
+  { index: "00", label: "Home", href: "/" },
+  { index: "01", label: "About", href: "/about" },
+  { index: "02", label: "Education", href: "/education" },
+  { index: "03", label: "Projects", href: "/projects" },
+  { index: "04", label: "Experience", href: "/experience" },
+];
+
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const pathname = usePathname();
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -35,8 +45,6 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
     };
   }, [open, onClose]);
 
-  const allItems = [{ index: "00", label: "Home", href: "/" }, ...SITE_META.nav];
-
   return (
     <AnimatePresence>
       {open && (
@@ -44,50 +52,51 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-bg px-5 pb-10 pt-5 sm:px-8"
+          initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+          animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+          exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+          transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-ink px-[var(--gutter)] pb-8 pt-4 text-ivory"
         >
-          <div className="flex items-center justify-between border-b border-border pb-4">
+          <div className="flex h-[var(--header-height)] items-center justify-between border-b border-ivory/15">
             <Link
               href="/"
               onClick={onClose}
-              className="flex items-center gap-3 text-fg"
+              className="flex items-center gap-2 font-display text-base font-bold text-ivory"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cobalt font-mono text-[11px] font-medium tracking-[0.08em] text-paper">
-                {SITE_META.monogram}
-              </span>
-              <span className="font-sans text-sm font-medium text-fg">
-                {SITE_META.name}
-              </span>
+              <span className="h-2 w-2 rounded-full bg-terracotta" aria-hidden="true" />
+              {SITE_META.name}
             </Link>
             <button
+              ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border-strong text-fg transition-colors hover:border-cobalt hover:text-cobalt"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] border border-ivory/25 text-ivory transition-colors hover:border-terracotta hover:text-terracotta"
             >
-              <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.7} />
+              <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
             </button>
           </div>
 
           <nav aria-label="Mobile navigation" className="my-auto py-8">
-            <ul className="divide-y divide-border border-y border-border">
-              {allItems.map((item, i) => {
+            <ul className="divide-y divide-ivory/12 border-y border-ivory/12">
+              {ITEMS.map((item, i) => {
                 const isActive =
                   item.href === "/"
                     ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                    : item.href === "/projects"
+                      ? pathname.startsWith("/projects") ||
+                        pathname.startsWith("/work")
+                      : pathname.startsWith(item.href);
+
                 return (
                   <motion.li
                     key={item.href}
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.42,
-                      delay: 0.04 + i * 0.05,
+                      duration: 0.34,
+                      delay: 0.05 + i * 0.04,
                       ease: EDITORIAL_EASE,
                     }}
                   >
@@ -95,24 +104,23 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                       href={item.href}
                       onClick={onClose}
                       className={cn(
-                        "group flex items-baseline justify-between py-5 transition-colors",
+                        "group flex items-baseline justify-between gap-4 py-4 transition-colors",
                         isActive
-                          ? "text-cobalt-bright"
-                          : "text-fg hover:text-cobalt"
+                          ? "text-terracotta"
+                          : "text-ivory hover:text-teal"
                       )}
                     >
-                      <div className="flex items-baseline gap-5">
-                        <span className="font-mono text-xs tracking-[0.14em] text-fg-subtle tabular-nums">
+                      <span className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-ivory/45 tabular-nums">
                           {item.index}
                         </span>
-                        <span className="font-editorial text-4xl sm:text-5xl">
+                        <span className="font-display text-3xl font-bold tracking-[-0.025em] sm:text-4xl">
                           {item.label}
                         </span>
-                      </div>
+                      </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-5 w-5 text-fg-subtle transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-citrus"
-                        strokeWidth={1.5}
+                        className="h-5 w-5 text-ivory/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-terracotta"
                       />
                     </Link>
                   </motion.li>
@@ -125,20 +133,20 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             <Link
               href="/contact"
               onClick={onClose}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-citrus px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-midnight"
+              className="flex w-full items-center justify-center gap-2 rounded-[var(--radius-control)] bg-terracotta px-5 py-3 font-mono text-[12px] font-medium text-ink transition-colors hover:bg-teal"
             >
-              <span>Let&apos;s Collaborate</span>
+              <span>Contact</span>
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ivory/15 pt-5">
+              <div className="flex items-center gap-4">
                 <a
                   href={SITE_META.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-cobalt hover:text-fg"
+                  className="text-ivory/75 transition-colors hover:text-teal"
                 >
                   <GitHubIcon className="h-4 w-4" />
                 </a>
@@ -147,19 +155,19 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-cobalt hover:text-fg"
+                  className="text-ivory/75 transition-colors hover:text-teal"
                 >
                   <LinkedInIcon className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${SITE_META.email}`}
-                  aria-label="Email Akanksha"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-fg-muted transition-colors hover:border-coral hover:text-coral"
+                  aria-label="Email"
+                  className="text-ivory/75 transition-colors hover:text-terracotta"
                 >
                   <Mail aria-hidden="true" className="h-4 w-4" />
                 </a>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg-subtle">
+              <span className="font-mono text-[11px] text-ivory/50">
                 {SITE_META.locationNote}
               </span>
             </div>
